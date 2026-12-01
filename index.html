@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velva — Cuenta Verificada</title>
+  <style>
+    :root { --bg: #070A09; --card: rgba(255,255,255,0.04); --border: rgba(110,231,183,0.22); --accent: #10B981; --accent-light: #6EE7B7; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 20% 20%, rgba(16,185,129,0.14), transparent 45%),
+                  radial-gradient(circle at 80% 80%, rgba(5,150,105,0.12), transparent 50%), var(--bg);
+      color: #F2F7F4; font-family: system-ui, -apple-system, sans-serif; overflow: hidden;
+    }
+    .card {
+      position: relative; text-align: center; padding: 2.75rem 2.25rem; border-radius: 24px;
+      background: var(--card); border: 1px solid var(--border); backdrop-filter: blur(18px);
+      max-width: 400px; width: 90%; box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .wave { display: flex; justify-content: center; align-items: center; gap: 5px; height: 32px; margin-bottom: 1.5rem; }
+    .wave span { width: 4px; height: 14px; border-radius: 99px; background: var(--accent-light); animation: pulse 1.2s ease-in-out infinite; }
+    .wave span:nth-child(2) { animation-delay: 0.15s; height: 26px; }
+    .wave span:nth-child(3) { animation-delay: 0.3s; height: 32px; background: var(--accent); }
+    .wave span:nth-child(4) { animation-delay: 0.45s; height: 22px; }
+    .wave span:nth-child(5) { animation-delay: 0.6s; height: 12px; }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.06em; background: rgba(16,185,129,0.16); color: var(--accent-light); margin-bottom: 1rem;
+    }
+    h1 { font-size: 1.45rem; font-weight: 700; margin-bottom: 0.65rem; }
+    p { color: #9CA3AF; font-size: 0.95rem; line-height: 1.55; }
+    @keyframes pulse { 0%, 100% { transform: scaleY(0.55); opacity: 0.6; } 50% { transform: scaleY(1); opacity: 1; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .wave span, .card { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="wave"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="badge">✓ CUENTA VERIFICADA</div>
+    <h1>¡Tu cuenta de Velva está lista!</h1>
+    <p>Tu correo fue confirmado correctamente. Ya puedes cerrar esta pestaña y volver a Velva en tu PC o celular.</p>
+  </div>
+</body>
+</html>
